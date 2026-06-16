@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tukang.in Marketplace MVP</title>
+    <style>
+        :root {
+            --bg: #f8fbfd;
+            --surface: #ffffff;
+            --surface-soft: #ecfdf5;
+            --stroke: #d8e3ee;
+            --text: #0f172a;
+            --muted: #64748b;
+            --primary: #10b981;
+            --primary-dark: #047857;
+            --navy: #0f172a;
+            --warning: #f59e0b;
+            --info: #0ea5e9;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, Arial, sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(16, 185, 129, 0.15), transparent 26%),
+                radial-gradient(circle at right, rgba(14, 165, 233, 0.12), transparent 24%),
+                var(--bg);
+            color: var(--text);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(1240px, calc(100% - 32px));
+            margin: 0 auto;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            backdrop-filter: blur(14px);
+            background: rgba(255, 255, 255, 0.88);
+            border-bottom: 1px solid rgba(216, 227, 238, 0.85);
+        }
+
+        .topbar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 18px 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 22px;
+        }
+
+        .brand-badge {
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            background: var(--primary);
+            color: white;
+            font-weight: 900;
+        }
+
+        .nav-links,
+        .nav-actions,
+        .hero-actions,
+        .filters,
+        .dashboard-tabs,
+        .request-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .nav-links a.active {
+            color: var(--text);
+        }
+
+        .btn {
+            border: 1px solid transparent;
+            border-radius: 999px;
+            padding: 14px 20px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background: var(--surface);
+            color: var(--text);
+            border-color: var(--stroke);
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            border-radius: 999px;
+            padding: 8px 14px;
+            background: var(--surface-soft);
+            color: var(--primary-dark);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .hero {
+            padding: 42px 0 24px;
+        }
+
+        .hero-grid,
+        .request-grid,
+        .dashboard-grid {
+            display: grid;
+            gap: 24px;
+        }
+
+        .hero-grid {
+            grid-template-columns: 1.15fr 0.85fr;
+            align-items: center;
+        }
+
+        .hero h1 {
+            margin: 18px 0;
+            font-size: clamp(38px, 5vw, 62px);
+            line-height: 1.04;
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 18px;
+            line-height: 1.7;
+            max-width: 720px;
+        }
+
+        .card,
+        .panel,
+        .filter-card,
+        .input-like,
+        .request-box,
+        .mini-box {
+            background: var(--surface);
+            border: 1px solid var(--stroke);
+            border-radius: 28px;
+        }
+
+        .search-panel,
+        .section,
+        .dashboard-section {
+            margin-top: 24px;
+        }
+
+        .search-panel {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr) auto;
+            gap: 12px;
+            padding: 18px;
+            background: var(--surface);
+            border: 1px solid var(--stroke);
+            border-radius: 28px;
+        }
+
+        .input-like {
+            padding: 15px 16px;
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 600;
+            background: #f8fbfd;
+        }
+
+        .hero-side {
+            background: var(--navy);
+            color: white;
+            padding: 28px;
+            border-radius: 34px;
+        }
+
+        .hero-side .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .mini-box {
+            padding: 18px;
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .mini-box strong {
+            display: block;
+            font-size: 28px;
+            margin-top: 8px;
+        }
+
+        .hero-note {
+            margin-top: 18px;
+            padding: 18px;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #dbeafe;
+            line-height: 1.7;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .section-header h2 {
+            margin: 6px 0 0;
+            font-size: 34px;
+        }
+
+        .section-header p {
+            margin: 0;
+            color: var(--primary-dark);
+            font-weight: 800;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+        }
+
+        .grid-4,
+        .grid-3,
+        .grid-2 {
+            display: grid;
+            gap: 18px;
+        }
+
+        .grid-4 {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .card {
+            padding: 24px;
+        }
+
+        .card h3 {
+            margin: 10px 0 8px;
+            font-size: 24px;
+        }
+
+        .card p {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .card-footer {
+            margin-top: 16px;
+            color: var(--primary-dark);
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .worker-card .meta {
+            color: var(--primary-dark);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+        }
+
+        .worker-card .row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .filter-card {
+            padding: 16px 18px;
+            background: #f8fbfd;
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .panel {
+            padding: 26px;
+        }
+
+        .request-grid {
+            grid-template-columns: 0.85fr 1.15fr;
+        }
+
+        .request-box {
+            padding: 16px 18px;
+            background: #f8fbfd;
+            margin-top: 12px;
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .request-box.large {
+            min-height: 140px;
+        }
+
+        .dashboard-tabs {
+            margin: 40px 0 18px;
+        }
+
+        .tab-btn {
+            border: 1px solid var(--stroke);
+            background: var(--surface);
+            border-radius: 999px;
+            padding: 12px 18px;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .dashboard-panel {
+            display: none;
+        }
+
+        .dashboard-panel.active {
+            display: block;
+        }
+
+        .dashboard-grid {
+            grid-template-columns: 340px 1fr;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .request-row,
+        .admin-row {
+            padding: 18px;
+            border-radius: 20px;
+            background: #f8fbfd;
+            border: 1px solid var(--stroke);
+            margin-top: 12px;
+        }
+
+        .request-row strong,
+        .admin-row strong {
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 800;
+            margin-top: 8px;
+        }
+
+        .status.reviewed {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .status.assigned {
+            background: #ede9fe;
+            color: #6d28d9;
+        }
+
+        .status.completed {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .status.submitted {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        footer {
+            padding: 48px 0 60px;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        @media (max-width: 1080px) {
+            .hero-grid,
+            .request-grid,
+            .dashboard-grid,
+            .grid-4,
+            .grid-3,
+            .grid-2,
+            .stat-grid,
+            .search-panel {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .topbar-inner,
+            .section-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .hero h1,
+            .section-header h2 {
+                font-size: 30px;
+            }
+
+            .container {
+                width: min(1240px, calc(100% - 20px));
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <div class="brand">
+                <div class="brand-badge">T</div>
+                <span>Tukang.in</span>
+            </div>
+            <nav class="nav-links">
+                <a class="active" href="#landing">Cari Tukang</a>
+                <a href="#kategori">Kategori</a>
+                <a href="#request">Request</a>
+                <a href="#dashboard">Dashboard</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="btn btn-secondary">Masuk</button>
+                <button class="btn btn-primary">Daftar</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="landing" class="hero">
+            <div class="container hero-grid">
+                <div>
+                    <span class="pill">Marketplace jasa rumah yang terstruktur</span>
+                    <h1>Cari tukang andal, kirim kebutuhan, dan pantau progres layanan dalam satu dashboard.</h1>
+                    <p>
+                        Tukang.in membantu pelanggan menemukan partner jasa rumah yang tepat, lengkap
+                        dengan kategori, area layanan, estimasi budget, dan alur request yang rapi.
+                    </p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary">Daftar Pelanggan</button>
+                        <button class="btn btn-secondary">Gabung jadi Tukang</button>
+                    </div>
+                    <div class="search-panel">
+                        <div class="input-like">Cari nama tukang</div>
+                        <div class="input-like">Area layanan</div>
+                        <div class="input-like">Kategori jasa</div>
+                        <button class="btn btn-primary">Cari Tukang</button>
+                    </div>
+                </div>
+                <aside class="hero-side">
+                    <span class="pill" style="background: rgba(16,185,129,0.18); color: #a7f3d0;">Fokus MVP</span>
+                    <div class="grid">
+                        <div class="mini-box">
+                            <small>Kategori</small>
+                            <strong>12+</strong>
+                            <div>Layanan aktif</div>
+                        </div>
+                        <div class="mini-box">
+                            <small>Tukang</small>
+                            <strong>180+</strong>
+                            <div>Partner terdaftar</div>
+                        </div>
+                    </div>
+                    <div class="hero-note">
+                        Customer membuat request, admin menugaskan tukang, lalu status pekerjaan dipantau
+                        lewat dashboard customer, worker, dan admin.
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <section id="kategori" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <p>Kategori Populer</p>
+                        <h2>Kebutuhan rumah yang paling sering dicari</h2>
+                    </div>
+                </div>
+                <div class="grid-4">
+                    <article class="card">
+                        <span class="pill">Service AC</span>
+                        <h3>Service AC</h3>
+                        <p>Perawatan, cuci, dan perbaikan AC rumah, kos, dan toko kecil.</p>
+                        <div class="card-footer">42 tukang aktif</div>
+                    </article>
+                    <article class="card">
+                        <span class="pill">Listrik</span>
+                        <h3>Perbaikan Listrik</h3>
+                        <p>MCB, lampu, stop kontak, instalasi, dan pengecekan gangguan arus.</p>
+                        <div class="card-footer">31 tukang aktif</div>
+                    </article>
+                    <article class="card">
+                        <span class="pill">Renovasi</span>
+                        <h3>Renovasi Rumah</h3>
+                        <p>Perbaikan plafon, cat, dinding, finishing, dan renovasi minor.</p>
+                        <div class="card-footer">26 tukang aktif</div>
+                    </article>
+                    <article class="card">
+                        <span class="pill">Taman</span>
+                        <h3>Taman dan Kebun</h3>
+                        <p>Rapikan kebun, potong rumput, perawatan halaman, dan taman mini.</p>
+                        <div class="card-footer">18 tukang aktif</div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <p>Tukang Pilihan</p>
+                        <h2>Partner jasa yang siap menerima request baru</h2>
+                    </div>
+                </div>
+                <div class="grid-3">
+                    <article class="card worker-card">
+                        <div class="meta">Service AC</div>
+                        <h3>Rizky Pratama</h3>
+                        <p>Teknisi AC responsif untuk rumah tangga dengan estimasi biaya yang jelas.</p>
+                        <div class="grid-2">
+                            <div class="filter-card">Area: Karawang Barat</div>
+                            <div class="filter-card">Mulai: Rp150.000</div>
+                        </div>
+                        <div class="request-actions">
+                            <button class="btn btn-secondary">Profil</button>
+                            <button class="btn btn-primary">Request</button>
+                        </div>
+                    </article>
+                    <article class="card worker-card">
+                        <div class="meta">Listrik</div>
+                        <h3>Andi Saputra</h3>
+                        <p>Spesialis MCB, stop kontak, dan perbaikan instalasi rumah sederhana.</p>
+                        <div class="grid-2">
+                            <div class="filter-card">Area: Bekasi Timur</div>
+                            <div class="filter-card">Mulai: Rp120.000</div>
+                        </div>
+                        <div class="request-actions">
+                            <button class="btn btn-secondary">Profil</button>
+                            <button class="btn btn-primary">Request</button>
+                        </div>
+                    </article>
+                    <article class="card worker-card">
+                        <div class="meta">Renovasi</div>
+                        <h3>Slamet Jaya</h3>
+                        <p>Partner renovasi minor untuk cat, plafon, dan perbaikan finishing rumah.</p>
+                        <div class="grid-2">
+                            <div class="filter-card">Area: Cikarang</div>
+                            <div class="filter-card">Mulai: Rp300.000</div>
+                        </div>
+                        <div class="request-actions">
+                            <button class="btn btn-secondary">Profil</button>
+                            <button class="btn btn-primary">Request</button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <p>Direktori</p>
+                        <h2>Filter tukang berdasarkan area dan kategori</h2>
+                    </div>
+                </div>
+                <div class="filters">
+                    <div class="filter-card">Cari nama tukang</div>
+                    <div class="filter-card">Karawang / Bekasi</div>
+                    <div class="filter-card">Kategori</div>
+                    <div class="filter-card">Urutkan terbaru</div>
+                    <button class="btn btn-primary">Filter</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="request" class="section">
+            <div class="container request-grid">
+                <div class="panel">
+                    <span class="pill">Service AC</span>
+                    <h2 style="font-size: 40px; margin-bottom: 12px;">Rizky Pratama</h2>
+                    <p style="color: var(--muted); line-height: 1.8;">
+                        Teknisi AC berpengalaman 8 tahun, fokus pada service rutin, cuci AC, pengecekan
+                        kebocoran, dan bongkar pasang unit rumah maupun toko kecil.
+                    </p>
+                    <div class="grid-2" style="margin-top: 18px;">
+                        <div class="filter-card">Area: Karawang Barat</div>
+                        <div class="filter-card">Mulai: Rp150.000</div>
+                    </div>
+                </div>
+                <div class="panel">
+                    <h2 style="font-size: 32px; margin-top: 0;">Form Request Layanan</h2>
+                    <div class="request-box">Judul kebutuhan</div>
+                    <div class="request-box">Lokasi pekerjaan</div>
+                    <div class="request-box">Tanggal kebutuhan</div>
+                    <div class="request-box">Estimasi budget</div>
+                    <div class="request-box large">Deskripsi detail kebutuhan</div>
+                    <div class="request-actions" style="margin-top: 18px;">
+                        <button class="btn btn-secondary">Batal</button>
+                        <button class="btn btn-primary">Kirim Request</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="dashboard" class="dashboard-section">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <p>Preview Dashboard</p>
+                        <h2>Customer, Worker, dan Admin</h2>
+                    </div>
+                </div>
+
+                <div class="dashboard-tabs">
+                    <button class="tab-btn active" data-tab="customer">Customer</button>
+                    <button class="tab-btn" data-tab="worker">Worker</button>
+                    <button class="tab-btn" data-tab="admin">Admin</button>
+                </div>
+
+                <div id="customer" class="dashboard-panel active">
+                    <div class="stat-grid">
+                        <div class="card"><small>Total Request</small><h3>12</h3><p>Semua permintaan layanan</p></div>
+                        <div class="card"><small>Masih Aktif</small><h3>5</h3><p>Submitted, reviewed, assigned</p></div>
+                        <div class="card"><small>Selesai</small><h3>7</h3><p>Status completed</p></div>
+                    </div>
+                    <div class="panel">
+                        <h3>Daftar Request</h3>
+                        <div class="request-row">
+                            <strong>Service AC 2 unit</strong>
+                            <div>Karawang Barat • Budget Rp250.000</div>
+                            <span class="status reviewed">Reviewed</span>
+                        </div>
+                        <div class="request-row">
+                            <strong>Perbaikan MCB rumah</strong>
+                            <div>Bekasi Timur • Budget Rp180.000</div>
+                            <span class="status assigned">Assigned</span>
+                        </div>
+                        <div class="request-row">
+                            <strong>Renovasi plafon kecil</strong>
+                            <div>Cikarang • Budget Rp900.000</div>
+                            <span class="status completed">Completed</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="worker" class="dashboard-panel">
+                    <div class="dashboard-grid">
+                        <div class="panel">
+                            <h3>Profil Tukang</h3>
+                            <div class="request-row">
+                                <strong>Rizky Pratama</strong>
+                                <div>Service AC • Karawang Barat</div>
+                            </div>
+                            <div class="request-row">
+                                <strong>Status Verifikasi</strong>
+                                <span class="status completed">Verified</span>
+                            </div>
+                            <div class="request-row">
+                                <strong>Tarif Mulai</strong>
+                                <div>Rp150.000</div>
+                            </div>
+                        </div>
+                        <div class="panel">
+                            <h3>Request Masuk</h3>
+                            <div class="request-row">
+                                <strong>Service AC rumah 2 lantai</strong>
+                                <div>Pelanggan: Budi • Karawang Barat</div>
+                                <span class="status submitted">Submitted</span>
+                            </div>
+                            <div class="request-row">
+                                <strong>Cuci AC toko kecil</strong>
+                                <div>Pelanggan: Sinta • Bekasi Timur</div>
+                                <span class="status reviewed">Reviewed</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="admin" class="dashboard-panel">
+                    <div class="stat-grid">
+                        <div class="card"><small>Pelanggan</small><h3>254</h3><p>Akun aktif</p></div>
+                        <div class="card"><small>Tukang</small><h3>87</h3><p>Partner terdaftar</p></div>
+                        <div class="card"><small>Request</small><h3>46</h3><p>Perlu ditindaklanjuti</p></div>
+                    </div>
+                    <div class="dashboard-grid">
+                        <div class="panel">
+                            <h3>Tukang Baru</h3>
+                            <div class="admin-row"><strong>Rizky Pratama</strong><div>Service AC</div></div>
+                            <div class="admin-row"><strong>Dian Teknik</strong><div>Listrik</div></div>
+                            <div class="admin-row"><strong>Rama Garden</strong><div>Taman</div></div>
+                        </div>
+                        <div class="panel">
+                            <h3>Request Terbaru</h3>
+                            <div class="admin-row">
+                                <strong>Perbaikan pompa air</strong>
+                                <div>Admin assign ke Ilham</div>
+                                <span class="status assigned">Assigned</span>
+                            </div>
+                            <div class="admin-row">
+                                <strong>Service AC toko kecil</strong>
+                                <div>Menunggu konfirmasi tukang</div>
+                                <span class="status reviewed">Reviewed</span>
+                            </div>
+                            <div class="admin-row">
+                                <strong>Renovasi dapur minor</strong>
+                                <div>Belum ada tukang yang ditugaskan</div>
+                                <span class="status submitted">Submitted</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            File HTML statis Tukang.in Marketplace MVP
+        </div>
+    </footer>
+
+    <script>
+        const buttons = document.querySelectorAll('.tab-btn');
+        const panels = document.querySelectorAll('.dashboard-panel');
+
+        buttons.forEach((button) => {
+            button.addEventListener('click', () => {
+                buttons.forEach((item) => item.classList.remove('active'));
+                panels.forEach((panel) => panel.classList.remove('active'));
+
+                button.classList.add('active');
+                document.getElementById(button.dataset.tab).classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
